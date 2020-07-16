@@ -4,7 +4,7 @@ version 1.0 has been released.
 
 Thus far, for all the compounds within CII version 2 it has worked fine except for one:
 
-Direct Blue 36, CAS 28407-37-6, [Na+].[Na+].[Na+].[Na+].[Cu]1Oc2cc(ccc2N\\N=C\\3C(=O1)c4c(N)cc(cc4C=C3[S]([O-])(=O)=O)[S]([O-])(=O)=O)c5ccc6N\\N=C\\7C(=O[Cu]Oc6c5)c8c(N)cc(cc8C=C7[S]([O-])(=O)=O)[S]([O-])(=O)=O.
+Direct Blue 36, CAS 28407-37-6, `[Na+].[Na+].[Na+].[Na+].[Cu]1Oc2cc(ccc2N\\N=C\\3C(=O1)c4c(N)cc(cc4C=C3[S]([O-])(=O)=O)[S]([O-])(=O)=O)c5ccc6N\\N=C\\7C(=O[Cu]Oc6c5)c8c(N)cc(cc8C=C7[S]([O-])(=O)=O)[S]([O-])(=O)=O`.
 
 The SMILES was giving errors when I tried to sanitize it. Specifically, the errors were:
 <br>
