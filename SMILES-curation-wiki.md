@@ -19,3 +19,5 @@ Whereas if I run with the option sanitize=False, it works:<br>
 
 I tried appyling some solutions, like removing implicit hydrogens for each atom and correcting valences but it didn't work.
 This particular molecule requires further work.
+
+Other errors are miss-classified molecules, like CO as organic when it's an inorganic molecule.
