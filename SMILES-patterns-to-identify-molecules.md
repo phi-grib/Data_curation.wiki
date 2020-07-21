@@ -28,7 +28,7 @@ the SMILES string of a peptide should include the following pattern:<br>
 
 **Salts:**<br> 
 Salts will be divided in either organic or inorganic, depending if it contain carbon atoms according to the rules above or not.
-To check wether a molecule is a salt or not, Chem.SaltRemover from RDKit will be used. It basically "disconnects" the substance and returns the main compound with the split ion. The code checks if there's indeed a split ion and returns True. If not, doesn't consider the substance as a salt. It looks for the ions that are stored in the documents salts.txt in RDKit source code's, but one can implement its own ions if that's the case.
+To check wether a molecule is a salt or not, Chem.SaltRemover from RDKit will be used. It basically "disconnects" the substance and returns the main compound with the split ion. The code checks if there's indeed a split ion and returns True. If not, doesn't consider the substance as a salt. It looks for the ions that are stored in the documents salts.txt in RDKit source code, but one can implement its own ions if that's the case.
 
 **Inorganic:**<br>
 Basically, every substance that doesn't apply for the rules of organic is considered inorganic. Then it's checked if it's a salt or an inorganic metal, and if not, the inorganic tag is left to describe the type of structure. Future work must be done in this aspect, specially regarding mixtures or other compounds that should be tagged as inorganic salt but they're not because their SMILES don't contain a dot (.) indicating disconnected structure.
