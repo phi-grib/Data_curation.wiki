@@ -44,3 +44,5 @@ Main references:
     * https://www.mdpi.com/1420-3049/22/12/2075/html
 * Salt Remover from RDKit:
     * http://rdkit.org/docs/source/rdkit.Chem.SaltRemover.html
+* Theoretical background of the workflow:
+    * Gadaleta et. al. 2019: [A new semi-automated workflow for chemical data retrieval and quality checking for modeling applications](https://jcheminf.biomedcentral.com/articles/10.1186/s13321-018-0315-6) 
