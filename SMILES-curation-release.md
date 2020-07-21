@@ -1,5 +1,3 @@
-Welcome to the SMILES_curation wiki!
-
 version 1.0 has been released.
 
 Thus far, for all the compounds within CII version 2 it has worked fine except for one:
