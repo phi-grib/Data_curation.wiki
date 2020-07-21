@@ -15,36 +15,32 @@ It is important to mention that for the hydrogen check, the function Chem.AddHs 
 **Organometallic:**<br> 
 Organometallic compounds are those that have a metal atom bound to an organic molecule, either directly or as a coordination compound.
 The algorithm here checks for the presence of those elements, which usually appear between brackets [] in the SMILES string, from a list of metal atoms and its ions. If a metal is identified, then the compound is considered as an organometallic.<br>
-List of metals: 
+List of metals: `['[Al]','[Sc]','[Ti]','[V]','[Cr]','[Mn]','[Fe]','[Co]','[Ni]','[Cu]','[Zn]','[Y]','[Zr]','[Nb]','[Mo]','[Tc]','[Ru]','[Rh]','[Pd]','[Pd++]','[Ag]','[Cd]','[Cd++]','[Hf]','[Ta]','[W]','[Re]','[Os]','[Ir]','[Pt]','[Au]','[Sn]','[Pb]','[Hg]','[Cd+2]','[Cr+3]','[Cr+6]','[Sn+3]', '[Mg++]','[Sb+3]','[Al+3]','[Ba++]','[Fe+3]','[Mg+2]','[B+3]','[B]','[Pb++]', '[Zr-2]','[Mn+2]','[Mn+3]','[Sb]','[Ti+4]','[Fe++]','[Pd++]','[Rb+]','[Mg]','[Ca++]','[As]','[Si]','[Ge]','[Te]','[Bi]']`
 
-Peptides: the SMILES string of a peptide should include the following pattern:
-N[C@@H](R)C(=O)O , where:
-N is the amine group
-[C@@H] is the alpha carbon
-R means the side chain of the amino acid, which is different for each one
-C(=O)O is the carboxyl group
+**Peptides:**<br> 
+the SMILES string of a peptide should include the following pattern:<br>
+* `N\[C@@H\].+C\(=O\)O` or `N\[C@H\].+C\(=O\)O` where:
+    * N is the amine group
+    * [C@@H] is the alpha carbon for L-aminoacids
+    * [C@H\] is the alpha carbon for D-aminoacids
+    * .+ is for the side chain of the amino acid, which is different for each one (. stands for any symbol and + for one or more times)
+    * C(=O)O is the carboxyl group
 
-Reference: https://www.mdpi.com/1420-3049/22/12/2075/htm
+**Salts:**<br> 
+Salts will be divided in either organic or inorganic, depending if it contain carbon atoms according to the rules above or not.
+To check wether a molecule is a salt or not, Chem.SaltRemover from RDKit will be used. It basically "disconnects" the substance and returns the main compound with the split ion. The code checks if there's indeed a split ion and returns True. If not, doesn't consider the substance as a salt. It looks for the ions that are stored in the documents salts.txt in RDKit source code's, but one can implement its own ions if that's the case.
 
-Disconnected molecules: SMILES string contains a dot. This may include different kind of molecules such as salts, organometallic etc…
-[OH-].[Cl-].[Cl-].[Cl-].[Cl-].[Cr+3].[Cr+3].CCCCCCCCCCCCCCCCCC([O-])=O']. Tetrachloro-μ-hydroxy (μ-stearato)dichromium, CAS 15242-96-3. Is this an organometallic or a mixture?
-[K+].[K+].[O-][Cr](=O)(=O)O[Cr]([O-])(=O)=O . Potassium dichromate, CAS 7778-50-9. Is this a salt, an organometallic compound or a mixture?
-[O-]S(=O)(=O)[O-].[O-][Cr](=O)(=O)[O-].[O-][Mo](=O)(=O)[O-].[Pb+2].[Pb+2].[Pb+2]']. Pigment Red 104, CAS 12656-85-8. Is this an organometallic or a mixture?
+**Inorganic:**<br>
+Basically, every substance that doesn't apply for the rules of organic is considered inorganic. Then it's checked if it's a salt or an inorganic metal, and if not, the inorganic tag is left to describe the type of structure. Future work must be done in this aspect, specially regarding mixtures or other compounds that should be tagged as inorganic salt but they're not because their SMILES don't contain a dot (.) indicating disconnected structure.
 
-Salts: SMILES string contains a dot and structure has an ionic bond. But again, there are tricky substances.
-[Na+].[Na+].[O-][Sn]([O-])=O. Disodium tin trioxide, CAS 12058-66-1. Is that a salt, an organometallic or a mixture?
-[Na+].ClN1C(=O)[N-]C(=O)N(Cl)C1=O. 1,3-Dichloro-1,3,5-triazinetrione, sodium salt, CAS 2893-78-9. This is a salt.
-O.O.O.O.O.O.O.O.O.O.O=BOB([O-])OB([O-])OB=O.[Na+].[Na+]. Borax (B4Na2O7.10H2O), CAS 1303-96-4. Is this a salt or a mixture?
-
-Inorganic: SMILES string doesn’t contain carbon element C.
-[O--].[O--].[O--].[Sb+3].[Sb+3]. Diantimony trioxide, CAS 1309-64-4. Inorganic or metalloid? Inorganic since there is no bond to a C
-[Na+].F[B-](F)(F)F. Sodium tetrafluoroborate, CAS 13755-29-8. this is inorganic, no bond to C atom.
-
-Non-salt: SMILES string is filtered from all those above and doesn’t match the filters.
-S. Sulfur, CAS 7704-34-9. Not a salt, nor an organometal, peptide, disconnected molecule. But inorganic.
-OB(O)O. Boric acid, CAS 10043-35-3. This is an acid, but still can be considered inorganic as well.
+**Inorganic metal:**<br>
+When the substance has been tagged as inorganic, this checks if indeed it's a metal by looking at the list above. If the substance is present in the list, then it's considered an inorganic metal
  
-References:
-https://www.daylight.com/dayhtml/doc/theory/theory.smiles.html
-https://www.daylight.com/meetings/summerschool98/course/dave/smiles-convent.html
-
+Main references:
+* SMILES theory:
+    * https://www.daylight.com/dayhtml/doc/theory/theory.smiles.html
+    * https://www.daylight.com/meetings/summerschool98/course/dave/smiles-convent.html
+* Peptide pattern in SMILES:
+    * https://www.mdpi.com/1420-3049/22/12/2075/html
+* Salt Remover from RDKit:
+    * http://rdkit.org/docs/source/rdkit.Chem.SaltRemover.html
