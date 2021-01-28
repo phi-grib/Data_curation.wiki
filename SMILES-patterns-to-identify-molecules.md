@@ -45,4 +45,5 @@ Main references:
 * Salt Remover from RDKit:
     * http://rdkit.org/docs/source/rdkit.Chem.SaltRemover.html
 * Theoretical background of the workflow:
-    * Gadaleta et. al. 2019: [A new semi-automated workflow for chemical data retrieval and quality checking for modeling applications](https://jcheminf.biomedcentral.com/articles/10.1186/s13321-018-0315-6) 
+    * Gadaleta, D et al. 2019: [A new semi-automated workflow for chemical data retrieval and quality checking for modeling applications](https://jcheminf.biomedcentral.com/articles/10.1186/s13321-018-0315-6) 
+    * Bento, AP et al. 2020: [An open source chemical structure curation pipeline using RDKit](https://jcheminf.biomedcentral.com/articles/10.1186/s13321-020-00456-1)
